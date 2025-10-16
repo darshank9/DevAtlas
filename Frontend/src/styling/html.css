@@ -1,0 +1,369 @@
+/* ===============================
+   Base Theme Variables
+   =============================== */
+
+/* Universal Theme */
+:root {
+  --background-color: #fdfdfd;
+  --text-color: #1f2937;                /* deep gray */
+  --secondary-text-color: #4b5563;      /* muted gray */
+  --card-bg: #ffffff;
+
+  --accent-color: #10b981;              /* emerald green */
+  --accent-hover: #059669;              /* darker green */
+  --input-bg: #f9fafb;
+  --input-border: #d1d5db;
+  --hover-bg: #f3f4f6;
+  --overlay-bg: rgba(0, 0, 0, 0.4);
+  --shadow-soft: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --background-color: #111827;
+  --text-color: #f3f4f6;
+  --secondary-text-color: #9ca3af;
+  --card-bg: #1f2937;
+
+  --accent-color: #10b981;              /* same emerald green */
+  --accent-hover: #059669;              /* darker emerald */
+  --input-bg: #374151;
+  --input-border: #4b5563;
+  --hover-bg: #2d3748;
+  --overlay-bg: rgba(0, 0, 0, 0.65);
+  --shadow-soft: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* Category text - black */
+div[data-testid="stMarkdown"] h3, 
+div[data-testid="stMarkdown"] h4, 
+div[data-testid="stMarkdown"] h5, 
+div[data-testid="stMarkdown"] p {
+    color: black !important;
+}
+
+/* Buttons - green */
+div.stButton > button {
+    background-color: #16a34a !important;  /* Tailwind green-600 */
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    font-weight: 600 !important;
+    transition: 0.3s;
+}
+
+div.stButton > button:hover {
+    background-color: #15803d !important; /* Darker green on hover */
+}
+
+
+/* ===============================
+   Global Styles
+   =============================== */
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.responsive-guide, .guide-hero, .table, .card {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-color);
+}
+
+p, span, td, th {
+  color: var(--secondary-text-color);
+}
+
+/* ===============================
+   Hero Section
+   =============================== */
+.guide-hero {
+  background: var(--card-bg);
+  padding: 4rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--input-border);
+}
+
+.guide-hero h1 {
+  font-size: 2.8rem;
+  color: #3b82f6; /* unique blue for main title */
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1); /* subtle depth */
+}
+
+.guide-hero p {
+  font-size: 1.2rem;
+  color: var(--secondary-text-color);
+}
+
+/* ===============================
+   Controls + Search
+   =============================== */
+.controls-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2rem 0;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex-grow: 1;
+  min-width: 250px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.search-box input::placeholder {
+  color: var(--secondary-text-color);
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-text-color);
+  pointer-events: none;
+}
+
+/* ===============================
+   Category Filter
+   =============================== */
+.category-filter {
+  position: relative;
+  min-width: 200px;
+}
+
+.category-filter select {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  font-size: 1rem;
+  appearance: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-filter::after {
+  content: "⌄";
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  color: var(--secondary-text-color);
+  pointer-events: none;
+}
+
+.results-count {
+  color: var(--secondary-text-color);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+/* ===============================
+   Table Styles
+   =============================== */
+.reference-table-container {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.html-tags-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card-bg);
+  color: black; /* force table text to black */
+}
+
+
+.html-tags-table th {
+  background-color: var(--background-color);
+  color: var(--accent-color);
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.html-tags-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--input-border);
+  vertical-align: top;
+}
+
+.html-tags-table tr:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Default (light mode) */
+.category-badge {
+  background-color: var(--input-bg);
+  color: black;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* Dark Mode override */
+[data-theme="dark"] .category-badge {
+  color: white;
+}
+
+
+.view-details-btn {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.view-details-btn:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-color);
+}
+
+/* ===============================
+   Modal Styles
+   =============================== */
+.animation-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close-btn {
+  color: var(--secondary-text-color);
+}
+
+.tag-category {
+  color: var(--accent-color);
+}
+
+.tag-description {
+  color: var(--text-color);
+}
+
+.detail-block {
+  background-color: var(--card-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.code-snippet {
+  background-color: var(--card-bg);
+  color: var(--accent-color);
+  border: 1px solid var(--input-border);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+/* ===============================
+   Responsive
+   =============================== */
+@media (max-width: 768px) {
+  .guide-hero {
+    padding: 3rem 1.5rem;
+  }
+
+  .guide-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .controls-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .search-box,
+  .category-filter {
+    width: 100%;
+  }
+
+  .html-tags-table th, 
+  .html-tags-table td {
+    font-size: 0.9rem;
+  }
+
+  .modal-content {
+    padding: 1.5rem;
+    width: 95%;
+  }
+
+  .tag-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .guide-hero {
+    padding: 2rem 1rem;
+  }
+
+  .guide-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .guide-hero p {
+    font-size: 1rem;
+  }
+
+  .modal-content {
+    padding: 1.25rem;
+  }
+
+  .detail-block {
+    padding: 1rem;
+  }
+}

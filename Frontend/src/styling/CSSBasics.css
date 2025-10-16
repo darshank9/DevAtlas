@@ -1,0 +1,151 @@
+/* Overall Section */
+.css-basics {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1e1e2f;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2a2a72;
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #4a90e2;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+/* Search Container */
+.search-container {
+  display: flex;
+  align-items: center;
+  max-width: 500px;
+  margin: 0 auto 40px auto;
+  padding: 12px 18px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  background: #f9f9fc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.search-icon {
+  color: #4a90e2;
+  margin-right: 12px;
+  font-size: 1.1rem;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 1rem;
+  background: transparent;
+  color: #333;
+}
+
+.search-input::placeholder {
+  color: #777;
+}
+
+/* Topics List Grid */
+.topics-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+/* Topic Card */
+.topic-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.topic-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Title */
+.topic-title {
+  font-size: 1.4rem;
+  color: #2a2a72;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* Description */
+.topic-desc {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Syntax */
+.topic-syntax {
+  background: #f4f6fb;
+  border-left: 4px solid #4a90e2;
+  padding: 10px;
+  font-size: 0.95rem;
+  font-family: 'Source Code Pro', monospace;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+/* Example Code */
+.topic-example {
+  background: #1e1e2f;
+  color: #e0e0e0;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Fira Code', monospace;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+/* Metadata (Default, Applies To, etc.) */
+.topic-meta {
+  font-size: 0.9rem;
+  color: #555;
+  background: #f9f9fc;
+  border-radius: 6px;
+  padding: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Loading & No Results */
+.loading,
+.no-results {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #777;
+  margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .search-container {
+    max-width: 100%;
+  }
+
+  .topics-list {
+    grid-template-columns: 1fr;
+  }
+}

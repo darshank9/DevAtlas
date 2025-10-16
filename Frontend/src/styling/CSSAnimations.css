@@ -1,0 +1,268 @@
+/* General Page Layout */
+
+.responsive-guide {
+  font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  padding-bottom: 4rem;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+.guide-hero {
+  padding: 4rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(
+    135deg,
+    var(--hero-bg-start),
+    var(--hero-bg-end)
+  );
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.guide-hero h1 {
+  font-size: 2.8rem;
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
+}
+.guide-hero p {
+  font-size: 1.2rem;
+  color: #94a3b8;
+}
+
+/* Topics Section */
+.topics-section {
+  padding: 3rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.topics-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.topic-item {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+.topic-item:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+}
+.topic-header h3 {
+  color: #f1f5f9;
+  margin-bottom: 0.25rem;
+}
+.topic-header p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+/* Demo Container */
+.card-demo {
+  height: 120px;
+  width: 100%;
+  background-color: #0f172a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-demo::before {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 60px;
+  background-color: #38bdf8;
+  border-radius: 4px;
+}
+
+/* Animation Demo Classes */
+.demo-slide::before {
+  animation: slide 2s ease-in-out infinite;
+}
+
+.demo-duration-demo::before {
+  animation: pulse var(--duration, 2s) ease-in-out infinite;
+}
+
+.demo-timing-demo::before {
+  animation: move 3s var(--timing, ease-in-out) infinite;
+}
+
+.demo-delay-demo::before {
+  animation: bounce 1s ease-in-out var(--delay, 0.5s) 3;
+}
+
+.demo-iteration-demo::before {
+  animation: rotate 1s linear;
+  animation-iteration-count: var(--iteration, 3);
+}
+
+.demo-direction-demo::before {
+  animation: slide 1s ease-in-out infinite var(--direction, alternate);
+}
+
+.demo-fillmode-demo::before {
+  animation: fadein 2s ease-in-out;
+  animation-fill-mode: var(--fill, forwards);
+}
+
+.demo-playstate-demo::before {
+  animation: rotate 2s linear infinite;
+  animation-play-state: var(--playState, paused);
+}
+
+/* Hover states for demos */
+.topic-item:hover .demo-playstate-demo::before {
+  animation-play-state: running;
+}
+
+.topic-item:hover .demo-iteration-demo::before,
+.topic-item:hover .demo-fillmode-demo::before {
+  animation: none;
+}
+
+/* Active state for click restart */
+.topic-item.active .demo-iteration-demo::before {
+  animation: rotate 1s linear var(--iteration, 3);
+}
+
+.topic-item.active .demo-fillmode-demo::before {
+  animation: fadein 2s ease-in-out var(--fill, forwards);
+}
+
+/* Keyframe Animations */
+@keyframes slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+@keyframes move {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Modal Styles */
+.animation-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.close-btn:hover {
+  color: #f1f5f9;
+}
+
+.modal-demo {
+  height: 200px;
+  width: 100%;
+  background-color: #0f172a;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-demo::before {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 80px;
+  background-color: #38bdf8;
+  border-radius: 4px;
+}
+
+/* Modal-specific animation states */
+.modal-demo.demo-iteration-demo::before {
+  animation: rotate 1s linear var(--iteration, 3);
+}
+
+.modal-demo.demo-fillmode-demo::before {
+  animation: fadein 2s ease-in-out var(--fill, forwards);
+}
+
+.modal-demo.demo-playstate-demo::before {
+  animation: rotate 2s linear infinite var(--playState, running);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .guide-hero h1 {
+    font-size: 2.2rem;
+  }
+  .modal-content {
+    padding: 1.5rem;
+  }
+  .modal-demo {
+    height: 150px;
+  }
+}

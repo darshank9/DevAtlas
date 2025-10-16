@@ -1,0 +1,117 @@
+[
+  {
+    "title": "animation-name",
+    "purpose": "Specifies the name of the @keyframes animation to apply to the element.",
+    "syntax": "animation-name: slidein;",
+    "example": "@keyframes slidein {\n  from { transform: translateX(-100%); }\n  to { transform: translateX(0); }\n}\ndiv { animation-name: slidein; animation-duration: 2s; }",
+    "support": "Chrome, Firefox, Safari, Edge",
+    "details": "The animation-name property links an element to a set of keyframes. You must define the keyframes separately.",
+    "demoType": "slide",
+    "animationProperties": {
+      "duration": "2s",
+      "timing": "ease-out",
+      "iteration": "1"
+    }
+  },
+  {
+    "title": "animation-duration",
+    "purpose": "Specifies the length of time an animation takes to complete one cycle.",
+    "syntax": "animation-duration: 2s;",
+    "example": "div { \n  animation-name: pulse; \n  animation-duration: 2s; \n  animation-iteration-count: infinite;\n}",
+    "support": "Chrome, Firefox, Safari, Edge",
+    "details": "Duration can be in seconds (s) or milliseconds (ms). Default is 0s (no animation).",
+    "demoType": "duration-demo",
+    "animationProperties": {
+      "name": "pulse",
+      "iteration": "infinite",
+      "timing": "ease-in-out"
+    }
+  },
+  {
+    "title": "animation-timing-function",
+    "purpose": "Specifies the speed curve of the animation.",
+    "syntax": "animation-timing-function: ease-in-out;",
+    "example": "div { \n  animation-name: move; \n  animation-duration: 3s; \n  animation-timing-function: ease-in-out;\n}",
+    "support": "Chrome, Firefox, Safari, Edge",
+    "details": "Common values: ease, linear, ease-in, ease-out, ease-in-out, cubic-bezier().",
+    "demoType": "timing-demo",
+    "animationProperties": {
+      "name": "move",
+      "duration": "3s",
+      "iteration": "infinite"
+    }
+  },
+  {
+    "title": "animation-delay",
+    "purpose": "Specifies a delay before the animation starts.",
+    "syntax": "animation-delay: 1s;",
+    "example": "div { \n  animation-name: bounce; \n  animation-duration: 1s; \n  animation-delay: 0.5s;\n}",
+    "support": "Chrome, Firefox, Safari, Edge",
+    "details": "Negative values start the animation part-way through. Useful for sequencing animations.",
+    "demoType": "delay-demo",
+    "animationProperties": {
+      "name": "bounce",
+      "duration": "1s",
+      "iteration": "3",
+      "delay": "0.5s"
+    }
+  },
+  {
+    "title": "animation-iteration-count",
+    "purpose": "Specifies the number of times an animation should run.",
+    "syntax": "animation-iteration-count: infinite;",
+    "example": "div { \n  animation-name: rotate; \n  animation-duration: 1s; \n  animation-iteration-count: 3;\n}",
+    "support": "Chrome, Firefox, Safari, Edge",
+    "details": "Use numbers (e.g., 2) or 'infinite' for continuous animation. Default is 1.",
+    "demoType": "iteration-demo",
+    "animationProperties": {
+      "name": "rotate",
+      "duration": "1s",
+      "iteration": "3"
+    }
+  },
+  {
+    "title": "animation-direction",
+    "purpose": "Specifies whether the animation should play forward, backward, or alternate.",
+    "syntax": "animation-direction: alternate;",
+    "example": "div { \n  animation-name: slide; \n  animation-duration: 1s; \n  animation-iteration-count: infinite; \n  animation-direction: alternate;\n}",
+    "support": "Chrome, Firefox, Safari, Edge",
+    "details": "Values: normal (default), reverse, alternate, alternate-reverse.",
+    "demoType": "direction-demo",
+    "animationProperties": {
+      "name": "slide",
+      "duration": "1s",
+      "iteration": "infinite",
+      "direction": "alternate"
+    }
+  },
+  {
+    "title": "animation-fill-mode",
+    "purpose": "Specifies how a CSS animation applies styles before and after execution.",
+    "syntax": "animation-fill-mode: forwards;",
+    "example": "div { \n  animation-name: fadein; \n  animation-duration: 2s; \n  animation-fill-mode: forwards;\n}",
+    "support": "Chrome, Firefox, Safari, Edge",
+    "details": "Values: none (default), forwards, backwards, both. Controls styles before/after animation.",
+    "demoType": "fillmode-demo",
+    "animationProperties": {
+      "name": "fadein",
+      "duration": "2s",
+      "fill": "forwards"
+    }
+  },
+  {
+    "title": "animation-play-state",
+    "purpose": "Specifies whether the animation is running or paused.",
+    "syntax": "animation-play-state: paused;",
+    "example": "div { \n  animation: rotate 2s infinite; \n  animation-play-state: paused;\n}\ndiv:hover { animation-play-state: running; }",
+    "support": "Chrome, Firefox, Safari, Edge",
+    "details": "Values: running (default), paused. Can be changed with JavaScript or CSS.",
+    "demoType": "playstate-demo",
+    "animationProperties": {
+      "name": "rotate",
+      "duration": "2s",
+      "iteration": "infinite",
+      "playState": "paused"
+    }
+  }
+]

@@ -1,0 +1,103 @@
+/* CSS Landing Page Styles */
+.css-landing-container {
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--background-color); /* adapts light/dark */
+    color: var(--text-color);                  /* adapts light/dark */
+    min-height: 100vh;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+.css-title {
+  font-size: 2.8rem;
+  color: #38bdf8;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.css-subtitle {
+  font-size: 1.2rem;
+  color: #94a3b8;
+  text-align: center;
+  margin-bottom: 3rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.css-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1rem;
+}
+
+.css-card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.css-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+}
+
+.css-card h3 {
+  color: #f1f5f9;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+
+.css-card p {
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.css-btn {
+  display: inline-block;
+  background-color: #38bdf8;
+  color: #0f172a;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.css-btn:hover {
+  background-color: #7dd3fc;
+  transform: translateY(-2px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .css-title {
+    font-size: 2.2rem;
+  }
+  
+  .css-subtitle {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+  
+  .css-cards-grid {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .css-landing-container {
+    padding: 1.5rem;
+  }
+  
+  .css-title {
+    font-size: 2rem;
+  }
+}
