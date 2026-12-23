@@ -1,5 +1,5 @@
 {
-  "name": "prachi_doc",
+  "name": "darshan_doc",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -8,18 +8,16 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "proxy": "http://localhost:5000"
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@fortawesome/react-fontawesome": "^0.2.2",
     "bootstrap": "^5.3.6",
-    "cors": "^2.8.5",
-    "express": "^5.1.0",
     "firebase": "^11.8.1",
     "framer-motion": "^12.23.12",
-    "mongoose": "^8.17.0",
+    "lucide-react": "^0.576.0",
     "react": "^19.1.0",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.1.0",

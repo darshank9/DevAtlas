@@ -1,33 +1,33 @@
 /* General Page Layout */
-/* .responsive-guide {
+.responsive-guide {
   font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
-  background-color: #0f172a; /* Dark navy */
-  /* color: #e2e8f0; Light gray text */
-  /* line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
   padding-bottom: 4rem;
-} */ */
+}
 
 /* Hero Section */
 .guide-hero {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
+  background: var(--card);
   padding: 4rem 2rem;
   text-align: center;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid var(--border);
 }
 .guide-hero h1 {
   font-size: 2.8rem;
-  color: #38bdf8; /* Cyan accent */
+  color: var(--accent-2); /* Cyan accent */
   margin-bottom: 0.5rem;
 }
 .guide-hero p {
   font-size: 1.2rem;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 /* Section Headings */
 h2 {
   font-size: 2rem;
-  color: #38bdf8;
+  color: var(--accent-2);
   margin-bottom: 1rem;
 }
 
@@ -41,36 +41,36 @@ h2 {
   gap: 1.5rem;
 }
 .topic-item {
-  background: #1e293b;
+  background: var(--card);
   border-radius: 12px;
   padding: 1.5rem;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid var(--border);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .topic-item:hover {
   transform: translateY(-4px);
-  border-color: #38bdf8;
+  border-color: var(--accent-2);
 }
 .topic-header h3 {
-  color: #f1f5f9;
+  color: var(--text);
   margin-bottom: 0.25rem;
 }
 .topic-header p {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
 /* Code Snippet Styling */
 .code-snippet {
-  background: #0f172a;
-  color: #38bdf8;
+  background: var(--card-raised);
+  color: var(--accent-2);
   padding: 1rem;
   font-family: 'Fira Code', monospace;
   border-radius: 8px;
   overflow-x: auto;
   font-size: 0.9rem;
   margin: 1rem 0;
-  border: 1px solid rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
 }
 
 /* Frameworks Section */
@@ -83,17 +83,17 @@ h2 {
   gap: 1.5rem;
 }
 .framework-item {
-  background: #1e293b;
+  background: var(--card);
   border-radius: 12px;
   padding: 1.5rem;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid var(--border);
 }
 .framework-item h3 {
-  color: #facc15; /* Yellow accent */
+  color: var(--warning); /* Yellow accent */
   margin-bottom: 0.5rem;
 }
 .framework-item strong {
-  color: #f1f5f9;
+  color: var(--text);
 }
 .framework-item ul {
   list-style: none;
@@ -101,7 +101,7 @@ h2 {
   margin: 0.5rem 0 0;
 }
 .framework-item li {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
@@ -116,18 +116,18 @@ h2 {
 }
 .practices-list ol,
 .testing-methods ul {
-  background: #1e293b;
+  background: var(--card);
   border-radius: 12px;
   padding: 1.5rem;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid var(--border);
 }
 .practices-list li,
 .testing-methods li {
   margin-bottom: 0.5rem;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 .practices-list li::marker {
-  color: #38bdf8;
+  color: var(--accent-2);
 }
 
 /* Responsive Adjustments */

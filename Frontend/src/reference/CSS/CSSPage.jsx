@@ -1,7 +1,9 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import "../../styling/CSSPage.css";
+
+const MotionHeading = motion.h1;
+const MotionCard = motion.div;
 
 const cssTopics = [
   { title: "CSS Basics", path: "/reference/css/basics", desc: "Learn the syntax, selectors, and box model." },
@@ -14,19 +16,19 @@ const cssTopics = [
 const CSSLandingPage = () => {
   return (
     <div className="css-landing-container">
-      <motion.h1
+      <MotionHeading
         className="css-title"
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8 }}
       >
         🎨 CSS Reference Hub
-      </motion.h1>
+      </MotionHeading>
       <p className="css-subtitle">Master CSS step by step with examples, guides, and real-world use cases.</p>
 
       <div className="css-cards-grid">
         {cssTopics.map((topic, index) => (
-          <motion.div
+          <MotionCard
             key={index}
             className="css-card"
             initial={{ scale: 0.9, opacity: 0 }}
@@ -36,7 +38,7 @@ const CSSLandingPage = () => {
             <h3>{topic.title}</h3>
             <p>{topic.desc}</p>
             <Link to={topic.path} className="css-btn">Explore</Link>
-          </motion.div>
+          </MotionCard>
         ))}
       </div>
     </div>

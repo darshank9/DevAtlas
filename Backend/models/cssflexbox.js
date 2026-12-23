@@ -7,6 +7,6 @@ const CssFlexboxSchema = new mongoose.Schema({
   defaultValue: String,
   example: String,
   notes: String
-});
+}, { strict: false });
 
 module.exports = mongoose.model("CssFlexbox", CssFlexboxSchema, "css_flexbox");

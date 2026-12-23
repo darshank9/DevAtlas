@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FaSearch } from "react-icons/fa";
+import { API_BASE_URL } from "../../config/api";
+import { filterCssTopics } from "../../utils/docHelpers";
 import "../../styling/CSSBasics.css";
 
 const CSSBasics = () => {
@@ -8,7 +10,7 @@ const CSSBasics = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/css_basics")
+    fetch(`${API_BASE_URL}/css_basics`)
       .then((res) => {
         if (!res.ok) {
           throw new Error(`HTTP error! Status: ${res.status}`);
@@ -26,12 +28,7 @@ const CSSBasics = () => {
       });
   }, []);
 
-  // filter using Topic or Property/Feature
-  const filteredTopics = cssTopics.filter((topic) =>
-    (topic["Property/Feature"] || topic.Topic || "")
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase())
-  );
+  const filteredTopics = filterCssTopics(cssTopics, searchTerm);
 
   return (
     <section className="css-basics">
@@ -55,32 +52,32 @@ const CSSBasics = () => {
           {filteredTopics.map((topic, index) => (
             <li key={index} className="topic-card">
               <h3 className="topic-title">
-                {topic["Property/Feature"] || "Untitled"}
+                {topic["Property/Feature"] || topic.property || "Untitled"}
               </h3>
               <p className="topic-desc">
-                {topic.Description || "No description available"}
+                {topic.Description || topic.description || "No description available"}
               </p>
 
               {/* Show Syntax */}
-              {topic.Syntax && (
+              {(topic.Syntax || topic.syntax) && (
                 <p className="topic-syntax">
-                  <strong>Syntax:</strong> {topic.Syntax}
+                  <strong>Syntax:</strong> {topic.Syntax || topic.syntax}
                 </p>
               )}
 
               {/* Show Example */}
-              {topic.Example && (
+              {(topic.Example || topic.example) && (
                 <pre className="topic-example">
-                  <code>{topic.Example}</code>
+                  <code>{topic.Example || topic.example}</code>
                 </pre>
               )}
 
               {/* Additional info */}
               <p className="topic-meta">
-                <strong>Default:</strong> {topic.Default || "N/A"} |{" "}
-                <strong>Applies To:</strong> {topic["Applies To"] || "N/A"} |{" "}
-                <strong>Inherited:</strong> {topic.Inherited || "N/A"} |{" "}
-                <strong>Difficulty:</strong> {topic.Difficulty || "N/A"}
+                <strong>Default:</strong> {topic.Default || topic.defaultValue || "N/A"} |{" "}
+                <strong>Applies To:</strong> {topic["Applies To"] || topic.appliesTo || "N/A"} |{" "}
+                <strong>Inherited:</strong> {topic.Inherited || topic.inherited || "N/A"} |{" "}
+                <strong>Difficulty:</strong> {topic.Difficulty || topic.difficulty || "N/A"}
               </p>
             </li>
           ))}

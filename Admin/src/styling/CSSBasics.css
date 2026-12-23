@@ -1,0 +1,133 @@
+.css-basics {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+}
+
+/* Title */
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #6a5acd, #4a90e2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Search */
+.search-container {
+  display: flex;
+  align-items: center;
+  max-width: 500px;
+  margin: 0 auto 40px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 1rem;
+  background: transparent;
+  color: var(--text);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Grid */
+.topics-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Card */
+.topic-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.topic-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Title */
+.topic-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+/* Description */
+.topic-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Syntax */
+.topic-syntax {
+  background: rgba(74, 144, 226, 0.15);
+  border-left: 4px solid #4a90e2;
+  padding: 10px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+/* Code */
+.topic-example {
+  background: var(--card-raised);
+  color: var(--accent-2);
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: 'Fira Code', monospace;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+/* Meta */
+.topic-meta {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* States */
+.loading,
+.no-results {
+  text-align: center;
+  margin-top: 40px;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .topics-list {
+    grid-template-columns: 1fr;
+  }
+}

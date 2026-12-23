@@ -1,41 +1,33 @@
-/* Overall Section */
 .css-basics {
   padding: 40px 20px;
   max-width: 1200px;
   margin: auto;
-  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #1e1e2f;
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
 }
 
-/* Section Title */
+/* Title */
 .section-title {
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: #2a2a72;
+  font-size: 2.5rem;
+  font-weight: 800;
   text-align: center;
-  margin-bottom: 30px;
-  border-bottom: 3px solid #4a90e2;
-  display: inline-block;
-  padding-bottom: 8px;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #6a5acd, #4a90e2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Search Container */
+/* Search */
 .search-container {
   display: flex;
   align-items: center;
   max-width: 500px;
-  margin: 0 auto 40px auto;
+  margin: 0 auto 40px;
   padding: 12px 18px;
-  border: 1px solid #ccc;
-  border-radius: 25px;
-  background: #f9f9fc;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-.search-icon {
-  color: #4a90e2;
-  margin-right: 12px;
-  font-size: 1.1rem;
+  border-radius: 30px;
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
 }
 
 .search-input {
@@ -44,105 +36,95 @@
   flex: 1;
   font-size: 1rem;
   background: transparent;
-  color: #333;
+  color: var(--text);
 }
 
 .search-input::placeholder {
-  color: #777;
+  color: var(--text-muted);
 }
 
-/* Topics List Grid */
+/* Grid */
 .topics-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 25px;
-  margin-top: 20px;
-  list-style: none;
   padding: 0;
+  list-style: none;
 }
 
-/* Topic Card */
+/* Card */
 .topic-card {
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--card);
+  border-radius: 16px;
   padding: 20px;
-  border: 1px solid #e0e0e0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
 }
 
 .topic-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
 }
 
 /* Title */
 .topic-title {
   font-size: 1.4rem;
-  color: #2a2a72;
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
 }
 
 /* Description */
 .topic-desc {
-  font-size: 1rem;
-  color: #444;
+  font-size: 0.95rem;
+  color: var(--text-muted);
   line-height: 1.6;
   margin-bottom: 12px;
 }
 
 /* Syntax */
 .topic-syntax {
-  background: #f4f6fb;
+  background: rgba(74, 144, 226, 0.15);
   border-left: 4px solid #4a90e2;
   padding: 10px;
-  font-size: 0.95rem;
-  font-family: 'Source Code Pro', monospace;
+  font-size: 0.9rem;
+  border-radius: 6px;
   margin-bottom: 12px;
-  color: #333;
 }
 
-/* Example Code */
+/* Code */
 .topic-example {
-  background: #1e1e2f;
-  color: #e0e0e0;
+  background: var(--card-raised);
+  color: var(--accent-2);
   padding: 14px;
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-family: 'Fira Code', monospace;
-  white-space: pre-wrap;
   overflow-x: auto;
   margin-bottom: 12px;
 }
 
-/* Metadata (Default, Applies To, etc.) */
+/* Meta */
 .topic-meta {
-  font-size: 0.9rem;
-  color: #555;
-  background: #f9f9fc;
-  border-radius: 6px;
-  padding: 8px;
-  border: 1px solid #e0e0e0;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
 }
 
-/* Loading & No Results */
+/* States */
 .loading,
 .no-results {
   text-align: center;
-  font-size: 1.1rem;
-  color: #777;
   margin-top: 40px;
+  color: var(--text-muted);
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   .section-title {
-    font-size: 1.8rem;
-  }
-
-  .search-container {
-    max-width: 100%;
+    font-size: 2rem;
   }
 
   .topics-list {

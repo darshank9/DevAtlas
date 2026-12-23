@@ -1,51 +1,28 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Container, Form, Button, Card, Alert } from "react-bootstrap";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser, faLock } from "@fortawesome/free-solid-svg-icons";
-import { useAuth } from "../context/AuthContext";
-import { auth, provider } from "../components/firebase";
-import { signInWithPopup, signInWithEmailAndPassword } from "firebase/auth";
+import { useAuth } from "../context/useAuth";
 import "../styling/Login.css";
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
   const handleInputChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // 🔹 Email/Password Login (Firebase)
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError("");
 
     try {
-      const result = await signInWithEmailAndPassword(
-        auth,
-        formData.email,
-        formData.password
-      );
-
-      const user = result.user;
-      const token = await user.getIdToken();
-
-      const userData = {
-        uid: user.uid,
-        email: user.email,
-        displayName: user.displayName,
-        photoURL: user.photoURL,
-      };
-
-      localStorage.setItem("token", token);
-      localStorage.setItem("user", JSON.stringify(userData));
-      login(userData, token);
-
+      await login(formData.email, formData.password);
       navigate("/");
     } catch (err) {
       console.error("Login error:", err);
@@ -55,27 +32,10 @@ const Login = () => {
     }
   };
 
-  // 🔹 Google Login (Firebase)
   const handleGoogleLogin = async () => {
+    setError("");
     try {
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-
-      if (!user) throw new Error("No user returned from Google");
-
-      const token = await user.getIdToken();
-
-      const userData = {
-        uid: user.uid,
-        email: user.email,
-        displayName: user.displayName,
-        photoURL: user.photoURL,
-      };
-
-      localStorage.setItem("token", token);
-      localStorage.setItem("user", JSON.stringify(userData));
-      login(userData, token);
-
+      await loginWithGoogle();
       navigate("/");
     } catch (error) {
       console.error("Google sign-in failed:", error);
@@ -85,20 +45,19 @@ const Login = () => {
 
   return (
     <div className="login-page">
-      <Container className="d-flex align-items-center justify-content-center min-vh-100">
-        <Card className="login-card shadow-lg">
-          <Card.Body className="p-4 p-sm-5">
+      <div className="login-center-wrap">
+        <div className="login-card">
+          <div className="p-4 p-sm-5">
             <div className="text-center mb-4">
-              <h2 className="fw-bold mb-3">Welcome Back! </h2>
+              <h2 className="fw-bold mb-3">Welcome Back!</h2>
               <p className="text-muted">Please sign in to continue</p>
             </div>
 
-            {error && <Alert variant="danger">{error}</Alert>}
+            {error && <div className="alert alert-danger">{error}</div>}
 
-            {/* Google Login Button */}
             <button
               type="button"
-              className="google-btn mb-3 w-100"
+              className="google-btn mb-3"
               onClick={handleGoogleLogin}
             >
               <img
@@ -110,15 +69,16 @@ const Login = () => {
               Continue with Google
             </button>
 
-            {/* Email/Password Login Form */}
-            <Form onSubmit={handleSubmit}>
-              <Form.Group className="mb-3" controlId="formEmail">
-                <Form.Label>Email</Form.Label>
+            <form onSubmit={handleSubmit}>
+              <div className="mb-3">
+                <label className="form-label" htmlFor="formEmail">Email</label>
                 <div className="input-group">
                   <span className="input-group-text">
                     <FontAwesomeIcon icon={faUser} />
                   </span>
-                  <Form.Control
+                  <input
+                    id="formEmail"
+                    className="form-control"
                     type="email"
                     placeholder="Enter your email"
                     required
@@ -127,15 +87,17 @@ const Login = () => {
                     onChange={handleInputChange}
                   />
                 </div>
-              </Form.Group>
+              </div>
 
-              <Form.Group className="mb-4" controlId="formPassword">
-                <Form.Label>Password</Form.Label>
+              <div className="mb-4">
+                <label className="form-label" htmlFor="formPassword">Password</label>
                 <div className="input-group">
                   <span className="input-group-text">
                     <FontAwesomeIcon icon={faLock} />
                   </span>
-                  <Form.Control
+                  <input
+                    id="formPassword"
+                    className="form-control"
                     type="password"
                     placeholder="Enter your password"
                     required
@@ -144,28 +106,25 @@ const Login = () => {
                     onChange={handleInputChange}
                   />
                 </div>
-              </Form.Group>
+              </div>
 
-              <Button
-                variant="primary"
+              <button
+                className="btn btn-primary w-100 mb-3"
                 type="submit"
-                className="w-100 mb-3"
                 disabled={loading}
               >
                 {loading ? "Signing In..." : "Sign In"}
-              </Button>
+              </button>
 
-              <div className="text-center">
-               
-          
+              <div className="text-center mt-3">
                 <small>
-                  Don’t have an account? <a className="login-footer" href="/signup">Sign up</a>
+                  Don’t have an account? <Link className="login-footer" to="/signup">Sign up</Link>
                 </small>
               </div>
-            </Form>
-          </Card.Body>
-        </Card>
-      </Container>
+            </form>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

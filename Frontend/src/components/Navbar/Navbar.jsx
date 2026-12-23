@@ -12,15 +12,21 @@ import {
   faCogs,
   faPuzzlePiece,
   faUniversalAccess,
+  faBars,
+  faTimes,
+  faSun,
+  faMoon,
 } from "@fortawesome/free-solid-svg-icons";
-import { useAuth } from "../../context/AuthContext";
-import ThemeToggle from "../../components/ThemeToggle"; // import your ThemeToggle
+import { useAuth } from "../../context/useAuth";
+import { useTheme } from "../../context/useTheme";
 import "../Navbar/Navbar.css";
 
 const Navbar = () => {
   const { user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isImageValid, setIsImageValid] = useState(false);
 
   const handleLogout = () => {
@@ -60,7 +66,7 @@ const Navbar = () => {
       <div className="logo-section">
         <Link to="/">
           <img
-            src="/Screenshot 2025-05-24 194453.png"
+            src="/logo.png"
             alt="DevAtlas Logo"
             className="logo-image"
             draggable="false"
@@ -69,11 +75,16 @@ const Navbar = () => {
         </Link>
       </div>
 
+      {/* Mobile Menu Toggle */}
+      <div className="mobile-menu-toggle" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+        <FontAwesomeIcon icon={isMobileMenuOpen ? faTimes : faBars} />
+      </div>
+
       {/* Navigation Links */}
-      <ul className="nav-links">
+      <ul className={`nav-links ${isMobileMenuOpen ? "mobile-open" : ""}`}>
         <li
           className={`dropdown ${isDropdownOpen ? "open" : ""}`}
-          onMouseEnter={handleDropdownToggle}
+          onClick={handleDropdownToggle}
           onMouseLeave={handleDropdownToggle}
         >
           References ▾
@@ -88,6 +99,7 @@ const Navbar = () => {
                   </div>
                 </Link>
               </li>
+
               <li>
                 <Link to="/reference/css" className="menu-link css" onClick={closeDropdown}>
                   <FontAwesomeIcon icon={faPaintBrush} className="menu-icon" />
@@ -97,8 +109,9 @@ const Navbar = () => {
                   </div>
                 </Link>
               </li>
+
               <li>
-                <Link to="/reference/javascript" className="menu-link js" onClick={closeDropdown}>
+                <Link to="/javascript" className="menu-link js" onClick={closeDropdown}>
                   <FontAwesomeIcon icon={faBolt} className="menu-icon" />
                   <div>
                     <strong>JavaScript</strong>
@@ -106,8 +119,9 @@ const Navbar = () => {
                   </div>
                 </Link>
               </li>
+
               <li>
-                <Link to="/reference/http" className="menu-link http" onClick={closeDropdown}>
+                <Link to="/http" className="menu-link http" onClick={closeDropdown}>
                   <FontAwesomeIcon icon={faGlobe} className="menu-icon" />
                   <div>
                     <strong>HTTP</strong>
@@ -115,6 +129,7 @@ const Navbar = () => {
                   </div>
                 </Link>
               </li>
+
               <li>
                 <Link to="/reference/apis" className="menu-link api" onClick={closeDropdown}>
                   <FontAwesomeIcon icon={faCogs} className="menu-icon" />
@@ -124,6 +139,7 @@ const Navbar = () => {
                   </div>
                 </Link>
               </li>
+
               <li>
                 <Link to="/reference/extensions" className="menu-link ext" onClick={closeDropdown}>
                   <FontAwesomeIcon icon={faPuzzlePiece} className="menu-icon" />
@@ -133,6 +149,7 @@ const Navbar = () => {
                   </div>
                 </Link>
               </li>
+
               <li>
                 <Link to="/reference/accessibility" className="menu-link access" onClick={closeDropdown}>
                   <FontAwesomeIcon icon={faUniversalAccess} className="menu-icon" />
@@ -145,17 +162,18 @@ const Navbar = () => {
             </ul>
           )}
         </li>
+
         <li>Learn ▾</li>
         <li>Blog ▾</li>
         <li>Resources ▾</li>
       </ul>
 
-      {/* Right-side Auth + Theme Toggle */}
+      {/* Right-side Auth Section */}
       <div className="auth-links">
-        {/* Theme Toggle */}
-        <ThemeToggle />
+        <div className="theme-toggle-btn" onClick={toggleTheme} title="Toggle Theme">
+          <FontAwesomeIcon icon={isDark ? faSun : faMoon} className="nav-icon" />
+        </div>
 
-        {/* User Auth */}
         {user ? (
           <div className="profile-dropdown">
             <div className="profile-icon" onClick={() => navigate("/profile")}>
@@ -168,9 +186,12 @@ const Navbar = () => {
                   height={32}
                 />
               ) : (
-                <span className="profile-initial">{getInitials(user.displayName)}</span>
+                <span className="profile-initial">
+                  {getInitials(user.displayName)}
+                </span>
               )}
             </div>
+
             <div className="logout-btn" onClick={handleLogout}>
               <FontAwesomeIcon icon={faSignOutAlt} className="nav-icon" />
             </div>
@@ -181,6 +202,7 @@ const Navbar = () => {
               <FontAwesomeIcon icon={faSignInAlt} className="nav-icon" />
               Login
             </Link>
+
             <Link to="/signup" className="nav-auth-link signup">
               <FontAwesomeIcon icon={faUserPlus} className="nav-icon" />
               Sign Up

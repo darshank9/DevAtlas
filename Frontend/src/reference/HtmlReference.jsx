@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "../config/api";
+import { filterHtmlTags, groupHtmlTagsByCategory } from "../utils/docHelpers";
 import "../styling/html.css";
 
 const HtmlReference = () => {
@@ -7,12 +9,12 @@ const HtmlReference = () => {
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedTag, setSelectedTag] = useState(null);
+  const [expandedTagId, setExpandedTagId] = useState(null);
 
   useEffect(() => {
     const fetchHtmlTags = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/html-tags");
+        const response = await fetch(`${API_BASE_URL}/html-tags`);
         if (!response.ok) throw new Error(`Network error (status: ${response.status})`);
         const data = await response.json();
         setHtmlTagsData(data);
@@ -26,15 +28,9 @@ const HtmlReference = () => {
     fetchHtmlTags();
   }, []);
 
-  const categories = ["All", ...new Set(htmlTagsData.map(item => item.Category))];
+  const categories = ["All", ...new Set(htmlTagsData.map(item => item.Category || item.category || "General"))];
 
-  const filteredTags = htmlTagsData.filter(tag => {
-    const matchesSearch = 
-      tag.Tag?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      tag.Description?.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = selectedCategory === "All" || tag.Category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
+  const filteredTags = filterHtmlTags(htmlTagsData, searchTerm, selectedCategory);
 
   if (loading) {
     return (
@@ -58,6 +54,8 @@ const HtmlReference = () => {
       </div>
     );
   }
+
+  const groupedTags = groupHtmlTagsByCategory(filteredTags);
 
   return (
     <div className="responsive-guide">
@@ -95,75 +93,66 @@ const HtmlReference = () => {
         </div>
 
         <div className="reference-table-container">
-          <table className="html-tags-table">
-            <thead>
-              <tr>
-                <th>Tag</th>
-                <th>Category</th>
-                <th>Description</th>
-                <th>Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredTags.map((tag, index) => (
-                <tr key={index} onClick={() => setSelectedTag(tag)}>
-                  <td><code>&lt;{tag.Tag}&gt;</code></td>
-                  <td><span className="category-badge">{tag.Category}</span></td>
-                  <td>{tag.Description}</td>
-                  <td><button className="view-details-btn">View Details</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+          {Object.keys(groupedTags).map((category) => (
+            <div key={category} className="category-group-section">
+              <h2 className="category-group-title">
+                <span className={`category-badge ${category.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}>
+                  {category} Tags
+                </span>
+              </h2>
+              <div className="accordion">
+                {groupedTags[category].map((tag) => {
+                  const isExpanded = expandedTagId === tag._id;
+                  return (
+                    <div key={tag._id} className={`accordion-item ${isExpanded ? "expanded" : ""}`}>
+                      <button
+                        className="accordion-header"
+                        onClick={() => setExpandedTagId(isExpanded ? null : tag._id)}
+                      >
+                        <code className="html-tag-code">{tag.Tag || tag.tag}</code>
+                        <span className="toggle-icon">{isExpanded ? "−" : "+"}</span>
+                      </button>
 
-      {selectedTag && (
-        <div className="animation-modal" onClick={() => setSelectedTag(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="close-btn" onClick={() => setSelectedTag(null)}>
-              ×
-            </button>
-            <h2>&lt;{selectedTag.Tag}&gt;</h2>
-            <p className="tag-category">{selectedTag.Category}</p>
-            <p className="tag-description">{selectedTag.Description}</p>
-            
-            <div className="tag-details-grid">
-              <div className="detail-block">
-                <h3>Attributes</h3>
-                {selectedTag.Attributes ? (
-                  <ul>
-                    {selectedTag.Attributes.split(',').map((attr, i) => (
-                      <li key={i}>{attr.trim()}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>No specific attributes</p>
-                )}
-              </div>
+                      {isExpanded && (
+                        <div className="accordion-body">
+                          <p className="prop-description">{tag.Description || tag.description}</p>
 
-              <div className="detail-block">
-                <h3>Example</h3>
-                <pre className="code-snippet">
-                  {selectedTag.Example ? 
-                    `&lt;${selectedTag.Tag}&gt;${selectedTag.Example}&lt;/${selectedTag.Tag}&gt;` : 
-                    `&lt;${selectedTag.Tag}&gt;&lt;/${selectedTag.Tag}&gt;`}
-                </pre>
-              </div>
+                          {(tag.Attributes || tag.attributes) && (
+                            <div className="syntax-block">
+                              <h3>Attributes</h3>
+                              <div className="attributes-list">
+                                {(tag.Attributes || tag.attributes).split(',').map((attr, i) => (
+                                  <span key={i} className="attr-pill">{attr.trim()}</span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
 
-              <div className="detail-block">
-                <h3>Browser Support</h3>
-                <p>All modern browsers</p>
-              </div>
+                          {(tag.Example || tag.example) && (
+                            <div className="example-block">
+                              <h3>Example</h3>
+                              <pre className="code-snippet">
+                                <code>{tag.Example || tag.example}</code>
+                              </pre>
+                            </div>
+                          )}
 
-              <div className="detail-block">
-                <h3>Usage Notes</h3>
-                <p>{selectedTag.Notes || "No specific usage notes."}</p>
+                          {tag.Notes && (
+                            <div className="notes-block">
+                              <h3>Notes</h3>
+                              <p>{tag.Notes}</p>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
-          </div>
+          ))}
         </div>
-      )}
+      </section>
     </div>
   );
 };

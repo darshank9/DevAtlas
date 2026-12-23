@@ -1,0 +1,3 @@
+# Place raw training data here (JSONL or CSV files)
+# Example format for JSONL:
+# {"question": "What is a Promise?", "answer": "A Promise is ...", "source": "JavaScript — Async"}

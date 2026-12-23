@@ -1,0 +1,181 @@
+/* src/reference/JS/JSOverview.css */
+
+/* ===== Variables ===== */
+:root {
+  --js-primary: #f7df1e;
+  --js-primary-dark: #e8d01b;
+
+  --text-main:  var(--text);
+  --text-muted: var(--text-muted);
+
+  --bg-card:      var(--card);
+  --border-light: var(--border);
+}
+
+/* ===== Main Layout ===== */
+.js-overview {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ===== Hero Section ===== */
+.overview-hero {
+  text-align: center;
+  margin-bottom: 60px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.overview-hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 1rem;
+  background: var(--header-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.overview-hero p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ===== Grid Layout ===== */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+/* ===== Card Styling ===== */
+.topic-card {
+  display: flex;
+  align-items: center;
+  padding: 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.topic-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+  color: inherit;
+}
+
+/* ===== Card Icon ===== */
+.card-icon {
+  font-size: 1.75rem;
+  margin-right: 18px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--card-raised);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.topic-card:hover .card-icon {
+  background-color: var(--accent-purple-glow);
+  border-color: var(--accent-purple);
+}
+
+/* ===== Card Text ===== */
+.card-info {
+  flex-grow: 1;
+}
+
+.card-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card-info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== Arrow ===== */
+.card-arrow {
+  margin-left: 14px;
+  font-size: 1rem;
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.topic-card:hover .card-arrow {
+  color: var(--accent-purple);
+  transform: translateX(4px);
+}
+
+/* ===== Loading & Error States ===== */
+.loading,
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.loading {
+  color: var(--text-muted);
+}
+
+.error {
+  color: #f85149;
+  background: rgba(248, 81, 73, 0.08);
+  border-radius: 10px;
+  padding: 20px 28px;
+  max-width: 600px;
+  margin: 50px auto;
+  border: 1px solid rgba(248, 81, 73, 0.25);
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .overview-hero h1 { font-size: 2rem; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .js-overview { padding: 24px 16px; }
+}

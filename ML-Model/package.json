@@ -1,0 +1,13 @@
+{
+  "name": "devatlas-ml-model-scripts",
+  "version": "1.0.0",
+  "description": "Node.js utility scripts for the DevAtlas ML chatbot pipeline",
+  "type": "commonjs",
+  "scripts": {
+    "export": "node scripts/export_to_jsonl.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "mongoose": "^8.17.0"
+  }
+}

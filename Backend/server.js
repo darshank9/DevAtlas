@@ -1,61 +1,48 @@
-const express = require("express");
+require("dotenv").config();
 const mongoose = require("mongoose");
-const cors = require("cors");
-const HtmlTag = require("./models/HtmlTag");
-const CssBasics = require("./models/cssbasics");
-const CssFlexbox = require("./models/cssflexbox"); // 
+const { connectDB } = require("./config/db");
+const { createApp } = require("./app");
+const { fetchAllChunks } = require("./rag/fetchDocs");
+const { buildIndex } = require("./rag/vectorizer");
 
-const app = express();
+const app = createApp();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
-app.use(express.json());
+async function startServer() {
+  await connectDB();
 
-const mongoURI =
-  "mongodb+srv://darshanatkar97:Darshk%401622@devatlas.7vrgml8.mongodb.net/DevAtlas?retryWrites=true&w=majority";
-
-mongoose
-  .connect(mongoURI)
-  .then(() => console.log("✅ MongoDB connected"))
-  .catch((err) => console.error("❌ MongoDB connection error:", err));
-
-// ✅ HTML tags route
-app.get("/api/html-tags", async (req, res) => {
   try {
-    const tags = await HtmlTag.find().sort({ tag: 1 });
-    res.json(tags);
-  } catch (error) {
-    console.error("❌ Error fetching HTML tags:", error);
-    res.status(500).json({ message: "Server error fetching HTML tags" });
+    console.log("[Server] Loading docs from MongoDB for TF-IDF index...");
+    const chunks = await fetchAllChunks();
+    buildIndex(chunks);
+    console.log(`[Server] 🤖 Chatbot index ready — ${chunks.length} chunks indexed`);
+  } catch (err) {
+    console.error("[Server] ⚠️  Failed to build chatbot index:", err.message);
+    console.error("           Chatbot will return 503 until fixed.");
   }
-});
 
-// ✅ CSS Basics route
-app.get("/api/css_basics", async (req, res) => {
-  try {
-    const cssData = await CssBasics.find();
-    console.log("✅ CSSBasics route hit");
-    res.json(cssData);
-  } catch (error) {
-    console.error("❌ Error fetching CSS Basics:", error);
-    res.status(500).json({ message: "Failed to fetch CSS Basics" });
-  }
-});
+  const server = app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 
-// ✅ CSS Flexbox route
-app.get("/api/css_flexbox", async (req, res) => {
-  try {
-    const FlexData = await CssFlexbox.find();
-    console.log("✅ CSSFlexbox route hit");
-    res.json(FlexData);
-  } catch (error) {
-    console.error("❌ Error fetching CSS Flexbox:", error);
-    res.status(500).json({ message: "Failed to fetch CSS Flexbox" });
-  }
-});
+  const shutdown = async (signal) => {
+    console.log(`\n[Server] Received ${signal}, shutting down gracefully...`);
+    server.close(async () => {
+      await mongoose.disconnect().catch(() => {});
+      console.log("[Server] Shutdown complete.");
+      process.exit(0);
+    });
+  };
 
+  process.on("SIGINT", () => shutdown("SIGINT"));
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
 
+  return server;
+}
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  startServer().catch((err) => {
+    console.error("❌ Failed to start server:", err);
+    process.exit(1);
+  });
+}
+
+module.exports = { startServer };

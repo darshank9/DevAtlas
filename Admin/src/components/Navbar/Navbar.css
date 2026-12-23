@@ -1,0 +1,338 @@
+/* ===== Builder Navbar ===== */
+
+.builder-navbar {
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Logo ===== */
+
+.logo-section a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-image {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* ===== Nav Links ===== */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links > li {
+  position: relative;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.nav-links > li:hover,
+.nav-links > li.open {
+  color: var(--text);
+  background-color: var(--card);
+  border-radius: 8px 8px 0 0;  /* flat bottom when dropdown is open */
+}
+
+/* ===== Mega Dropdown Menu ===== */
+
+.custom-mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  padding: 8px;
+  padding-top: 10px;
+  list-style: none;
+  margin: 0;
+  min-width: 280px;
+  box-shadow: var(--shadow-lg);
+  z-index: 999;
+  animation: dropdownFadeIn 0.15s ease;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-mega-menu li {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* ===== Menu Links ===== */
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background-color 0.18s ease;
+  color: var(--text);
+}
+
+.menu-link:hover {
+  background-color: var(--card-raised);
+}
+
+.menu-link div strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.menu-link div p {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ===== Menu Icons ===== */
+
+.menu-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  padding: 7px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+/* Per-topic icon colors (matching Home.css palette) */
+.menu-link.html  .menu-icon { background-color: #e8541a; }
+.menu-link.css   .menu-icon { background-color: #29a9e1; }
+.menu-link.js    .menu-icon { background-color: #f5a623; }
+.menu-link.http  .menu-icon { background-color: #28c76f; }
+.menu-link.api   .menu-icon { background-color: #7c6af7; }
+.menu-link.ext   .menu-icon { background-color: #d86bf7; }
+.menu-link.access .menu-icon { background-color: #1db8a4; }
+
+/* ===== Auth Links & Theme (right side) ===== */
+
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--card);
+  color: var(--accent);
+}
+
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-auth-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background-color: transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-auth-link:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+  background-color: var(--card);
+}
+
+.nav-auth-link.signup {
+  background-color: #7c6af7;
+  border-color: #7c6af7;
+  color: #ffffff;
+}
+
+.nav-auth-link.signup:hover {
+  background-color: #6a58e0;
+  border-color: #6a58e0;
+  color: #ffffff;
+}
+
+.nav-icon {
+  font-size: 0.8rem;
+}
+
+/* ===== Profile Dropdown ===== */
+
+.profile-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--card-raised);
+  border: 1px solid var(--border-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.profile-icon:hover {
+  border-color: #7c6af7;
+}
+
+.profile-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-initial {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.logout-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: transparent;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+  background-color: var(--card);
+}
+
+/* ===== Responsive ===== */
+
+.mobile-menu-toggle {
+  display: none;
+  font-size: 1.25rem;
+  color: var(--text);
+  cursor: pointer;
+  padding: 8px;
+}
+
+@media (max-width: 768px) {
+  .builder-navbar {
+    padding: 0 16px;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+    margin-right: auto;
+    margin-left: 16px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg);
+    flex-direction: column;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-links.mobile-open {
+    display: flex;
+  }
+
+  .nav-links > li {
+    width: 100%;
+    text-align: left;
+  }
+
+  .custom-mega-menu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    background: transparent;
+    padding: 8px 0 0 16px;
+  }
+
+  .nav-auth-link span {
+    display: none;
+  }
+}
+
+/* Dark Mode Logo Visibility Enhancement */
+[data-theme="dark"] .logo-image {
+  filter: invert(1) hue-rotate(180deg) brightness(1.2) contrast(1.1);
+}

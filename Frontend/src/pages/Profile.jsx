@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
-import { useAuth } from "../context/AuthContext";
+import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
 import { ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
 import { storage } from "../components/firebase";
 import "../styling/Profile.css";
@@ -145,7 +146,7 @@ const Profile = () => {
         }
 
         if (reauthenticate) await reauthenticate(currentPassword);
-        if (updateEmail) await updateEmail(formData.email);
+        if (updateEmail) await updateEmail(formData.email, currentPassword);
       }
 
       if (updateProfile) {
@@ -180,6 +181,18 @@ const Profile = () => {
     setMessage({ type: "", text: "" });
     setIsEditing(false);
   };
+
+  if (!user) {
+    return (
+      <div className="profile-container">
+        <div className="profile-card" style={{ textAlign: "center", padding: "40px 24px" }}>
+          <h2 className="profile-title" style={{ marginBottom: 12 }}>Profile Details</h2>
+          <p style={{ color: "#9ca3af", marginBottom: 20 }}>Please sign in to view and manage your profile.</p>
+          <Link to="/login" className="btn btn-primary">Sign In</Link>
+        </div>
+      </div>
+    );
+  }
 
   const isFirebaseUser = user && user.uid && user.email;
 

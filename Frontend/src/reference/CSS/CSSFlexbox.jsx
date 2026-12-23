@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "../../config/api";
 import "../../styling/CSSFlexbox.css";
 
 const CSSFlexbox = () => {
@@ -7,7 +8,7 @@ const CSSFlexbox = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/css_flexbox")
+    fetch(`${API_BASE_URL}/css_flexbox`)
       .then((res) => {
         if (!res.ok) throw new Error("Network response was not ok");
         return res.json();
@@ -46,7 +47,7 @@ const CSSFlexbox = () => {
                 setExpandedIndex(expandedIndex === index ? null : index)
               }
             >
-              {item["Property Name"]}
+              {item["Property Name"] || item.property}
               <span className="toggle-icon">
                 {expandedIndex === index ? "−" : "+"}
               </span>
@@ -54,31 +55,31 @@ const CSSFlexbox = () => {
 
             {expandedIndex === index && (
               <div className="accordion-body">
-                <p className="prop-description">{item["Description"]}</p>
+                <p className="prop-description">{item["Description"] || item.description}</p>
 
                 <div className="syntax-block">
                   <h3>Syntax</h3>
                   <pre>
-                    <code>{item["Syntax"]}</code>
+                    <code>{item["Syntax"] || item.syntax}</code>
                   </pre>
                 </div>
 
                 <div className="default-block">
                   <strong>Default Value:</strong>{" "}
-                  <code>{item["Default Value"]}</code>
+                  <code>{item["Default Value"] || item.defaultValue}</code>
                 </div>
 
                 <div className="example-block">
                   <h3>Example</h3>
                   <pre>
-                    <code>{item["Example"]}</code>
+                    <code>{item["Example"] || item.example}</code>
                   </pre>
                 </div>
 
-                {item["Notes"] && (
+                {(item["Notes"] || item.notes) && (
                   <div className="notes-block">
                     <h3>Notes</h3>
-                    <p>{item["Notes"]}</p>
+                    <p>{item["Notes"] || item.notes}</p>
                   </div>
                 )}
               </div>

@@ -6,6 +6,6 @@ const HtmlTagSchema = new mongoose.Schema({
   description: String,
   attributes: String,
   example: String
-}, { collection: "html" });  // <-- specify collection name
+}, { collection: "html", strict: false }); 
 
 module.exports = mongoose.model("HtmlTag", HtmlTagSchema);

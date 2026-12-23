@@ -1,103 +1,103 @@
 /* CSS Landing Page Styles */
-.css-landing-container {
-    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
-    background-color: var(--background-color); /* adapts light/dark */
-    color: var(--text-color);                  /* adapts light/dark */
-    min-height: 100vh;
-    padding: 2rem;
-    max-width: 1400px;
-    margin: 0 auto;
-}
 
+.css-landing-container {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
 
 .css-title {
   font-size: 2.8rem;
-  color: #38bdf8;
-  margin-bottom: 0.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   text-align: center;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, var(--text) 0%, var(--text-muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .css-subtitle {
-  font-size: 1.2rem;
-  color: #94a3b8;
+  font-size: 1.05rem;
+  color: var(--text-muted);
   text-align: center;
   margin-bottom: 3rem;
-  max-width: 800px;
+  max-width: 680px;
   margin-left: auto;
   margin-right: auto;
+  line-height: 1.7;
 }
 
 .css-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+  gap: 16px;
   padding: 0 1rem;
 }
 
 .css-card {
-  background: #1e293b;
-  border-radius: 12px;
+  background-color: var(--card);
+  border-radius: 14px;
   padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .css-card:hover {
-  transform: translateY(-4px);
-  border-color: #38bdf8;
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .css-card h3 {
-  color: #f1f5f9;
-  margin-bottom: 0.75rem;
-  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .css-card p {
-  color: #94a3b8;
+  color: var(--text-muted);
   margin-bottom: 1.5rem;
-  line-height: 1.5;
+  line-height: 1.6;
+  font-size: 0.9rem;
+  flex-grow: 1;
 }
 
 .css-btn {
   display: inline-block;
-  background-color: #38bdf8;
-  color: #0f172a;
+  background-color: #7c6af7;
+  color: #ffffff;
   padding: 0.6rem 1.2rem;
-  border-radius: 6px;
+  border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-size: 0.875rem;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  align-self: flex-start;
 }
 
 .css-btn:hover {
-  background-color: #7dd3fc;
-  transform: translateY(-2px);
+  background-color: #6a58e0;
+  transform: translateY(-1px);
+  color: #ffffff;
 }
 
-/* Responsive Adjustments */
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .css-title {
-    font-size: 2.2rem;
-  }
-  
-  .css-subtitle {
-    font-size: 1rem;
-    padding: 0 1rem;
-  }
-  
-  .css-cards-grid {
-    grid-template-columns: 1fr;
-    padding: 0;
-  }
+  .css-title { font-size: 2.2rem; }
+  .css-subtitle { font-size: 1rem; padding: 0 1rem; }
+  .css-cards-grid { grid-template-columns: 1fr; padding: 0; }
 }
 
 @media (max-width: 480px) {
-  .css-landing-container {
-    padding: 1.5rem;
-  }
-  
-  .css-title {
-    font-size: 2rem;
-  }
+  .css-landing-container { padding: 1.5rem; }
+  .css-title { font-size: 2rem; }
 }

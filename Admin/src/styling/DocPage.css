@@ -1,0 +1,236 @@
+/* src/styling/DocPage.css */
+
+/* ===== Variables ===== */
+:root {
+  --primary-color:  var(--accent);
+  --primary-light:  var(--accent-glow);
+  --primary-border: var(--border);
+
+  --text-primary:   var(--text);
+  --text-secondary: var(--text-muted);
+  --text-code:      var(--accent-2);
+
+  --bg-page:    var(--bg);
+  --bg-card:    var(--card);
+  --bg-raised:  var(--card-raised);
+
+  --border-color:       var(--border);
+}
+
+/* ===== Main Layout ===== */
+.doc-page {
+  max-width: 900px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  line-height: 1.7;
+  animation: slideUpFade 0.4s ease-out;
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Header ===== */
+.doc-header {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.doc-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 1rem 0;
+  background: var(--header-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.doc-header p {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  max-width: 65ch;
+  line-height: 1.7;
+}
+
+/* ===== Sections ===== */
+.doc-section {
+  margin-bottom: 4rem;
+}
+
+.doc-section h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+}
+
+.doc-section h2::before {
+  content: '#';
+  margin-right: 0.5rem;
+  color: var(--primary-color);
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+.section-intro {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  border-left: 3px solid var(--primary-color);
+  padding-left: 1rem;
+  opacity: 0.9;
+}
+
+/* ===== Concept Cards ===== */
+.concept-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;
+}
+
+.concept-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+/* Card Header */
+.card-header {
+  background-color: var(--card-raised);
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Keyword Badge */
+.keyword-badge {
+  background: var(--primary-light);
+  color: var(--primary-color);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 600;
+  border: 1px solid var(--primary-border);
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.card-body {
+  padding: 22px;
+}
+
+/* ===== Typography inside cards ===== */
+.card-body p {
+  color: var(--text-secondary);
+  margin: 0 0 0.75rem;
+}
+
+.card-body p strong {
+  color: var(--text-primary);
+}
+
+/* Syntax Highlighting Box */
+.syntax-box {
+  background: var(--card-raised);
+  border: 1px solid var(--border-color);
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  color: var(--text-code);
+  margin-bottom: 1rem;
+  display: inline-block;
+  font-size: 0.875rem;
+}
+
+/* ===== Code Blocks ===== */
+.code-block {
+  background: var(--card-raised);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  overflow-x: auto;
+  border: 1px solid #30363d;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.4);
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+}
+
+.code-block::-webkit-scrollbar {
+  height: 4px;
+}
+.code-block::-webkit-scrollbar-thumb {
+  background-color: #30363d;
+  border-radius: 4px;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.code-block code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: #c9d1d9;
+  line-height: 1.6;
+}
+
+/* ===== Pro Tips ===== */
+.pro-tip {
+  background: rgba(245, 166, 35, 0.07);
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  border-left: 3px solid #f5a623;
+  padding: 16px 18px;
+  border-radius: 10px;
+  margin-top: 24px;
+  color: #d4a847;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pro-tip strong {
+  color: #f5a623;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+
+/* ===== Images ===== */
+.concept-image-container img {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.concept-image-container img:hover {
+  transform: scale(1.01);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .doc-header h1 { font-size: 2rem; }
+  .doc-page { padding: 0 16px; }
+  .card-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .keyword-badge { margin-bottom: 4px; }
+}
